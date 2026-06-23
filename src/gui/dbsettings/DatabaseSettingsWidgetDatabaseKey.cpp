@@ -204,15 +204,6 @@ bool DatabaseSettingsWidgetDatabaseKey::saveSettings()
         return false;
     }
 
-    if (newKey->keys().isEmpty() && newKey->challengeResponseKeys().isEmpty()) {
-        MessageBox::critical(this,
-                             tr("No encryption key added"),
-                             tr("You must add at least one encryption key to secure your database!"),
-                             MessageBox::Ok,
-                             MessageBox::Ok);
-        return false;
-    }
-
     m_db->setKey(newKey, true, false, false);
 
     getQuickUnlock()->reset(m_db->publicUuid());
