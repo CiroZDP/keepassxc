@@ -290,6 +290,10 @@
         <source>Restart KeePassXC to apply the Auto-Type desktop portals preference.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>This setting is managed by your organization.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ApplicationSettingsWidgetGeneral</name>
@@ -658,6 +662,10 @@
     </message>
     <message>
         <source>Experimental: Prefer desktop portals (Wayland implementation)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show autocomplete suggestions for username and additional attributes</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1843,15 +1851,15 @@ Are you sure you want to continue with this file?.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;a href=&quot;#&quot; style=&quot;text-decoration: underline&quot;&gt;I have a key file&lt;/a&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Hardware keys found, but no slots are configured.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Press ESC again to close this database</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I have a key file</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2880,10 +2888,6 @@ Disable safe saves and try again?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Remote sync &apos;%1&apos; failed: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Syncing...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2977,6 +2981,11 @@ Disable safe saves and try again?</source>
     </message>
     <message>
         <source>Merge canceled, no changes were made.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote sync &apos;%1&apos; failed:
+%2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3630,7 +3639,7 @@ Would you like to correct it?</source>
 <context>
     <name>EditGroupWidgetBrowser</name>
     <message>
-        <source>These settings affect to the group&apos;s behaviour with the browser extension.</source>
+        <source>These settings affect the group&apos;s behaviour with the browser extension.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5578,6 +5587,10 @@ If this reoccurs, then your database file may be corrupt.</source>
         <source>Invalid entry field type</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Incomplete entry: No UUID or group ID</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>KeeShare</name>
@@ -6740,15 +6753,11 @@ This version is not meant for production use.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Unable to read all IV bytes, wanted 16 but got %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Unable to init cipher for opdata01: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Unable to read all HMAC signature bytes</source>
+        <source>Plain text length out of range: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6760,7 +6769,11 @@ This version is not meant for production use.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Expected %1 bytes of clear-text, found %2</source>
+        <source>Invalid OpData01 data length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invalid OpData01 ciphertext length</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7612,6 +7625,10 @@ Do you want to overwrite it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Username or password cannot contain references</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Unknown error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8161,6 +8178,14 @@ Do you want to overwrite it?</source>
     </message>
     <message>
         <source>Average password length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of passkeys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Entries with TOTP setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9586,6 +9611,11 @@ This option is deprecated, use --set-key-file instead.</source>
         <source>Failed to upload merged database. Command `%1` exited with status code: %2</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ReportsWidgetBrowserStatistics</name>
@@ -9876,6 +9906,10 @@ This option is deprecated, use --set-key-file instead.</source>
             <numerusform></numerusform>
         </translation>
     </message>
+    <message>
+        <source>Hide expired entries</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ReportsWidgetPasskeys</name>
@@ -10067,6 +10101,14 @@ This option is deprecated, use --set-key-file instead.</source>
     </message>
     <message>
         <source>Average password length is less than ten characters. Longer passwords provide more security.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of passkeys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Entries with TOTP setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
@@ -10373,6 +10415,10 @@ This option is deprecated, use --set-key-file instead.</source>
 </context>
 <context>
     <name>ShareExport</name>
+    <message>
+        <source>Unable to calculate database key</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>Could not write export container.</source>
         <translation type="unfinished"></translation>

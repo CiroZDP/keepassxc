@@ -86,7 +86,6 @@ int main(int argc, char* argv[])
     app.setQuitOnLastWindowClosed(false);
     app.setAttribute(Qt::AA_Use96Dpi, true);
     app.applyTheme();
-    QTEST_DISABLE_KEYPAD_NAVIGATION
     TestGui tc;
     QTEST_SET_MAIN_SOURCE_PATH
     return QTest::qExec(&tc, argc, argv);
@@ -97,7 +96,8 @@ void TestGui::initTestCase()
     QVERIFY(Crypto::init());
 
     // Create temporary config file
-    Config::createConfigFromFile(TemporaryFile::createTempConfigFile(), {});
+    const auto configFile = TemporaryFile::createTempConfigFile();
+    Config::createConfigFromFile(configFile, configFile);
 
     QLocale::setDefault(QLocale::c());
     Application::bootstrap();
@@ -490,6 +490,18 @@ void TestGui::testRemoteSyncDatabaseRequiresPassword()
     QCOMPARE(m_db->rootGroup()->children().at(6)->entries().size(), 1);
     // the General group contains one entry merged from the other db
     QCOMPARE(m_db->rootGroup()->findChildByName("General")->entries().size(), 1);
+}
+
+void TestGui::testRemoteSyncErrorDetail()
+{
+    RemoteHandler::setRemoteProcessFunc([](QObject* parent) {
+        return QScopedPointer<RemoteProcess>(new MockRemoteProcess(
+            parent, QString(KEEPASSX_TEST_DATA_DIR).append("/SyncDatabase.kdbx"), 1, "NAS share not connected"));
+    });
+    QSignalSpy dbSyncSpy(m_dbWidget.data(), &DatabaseWidget::databaseSyncFailed);
+    prepareAndTriggerRemoteSync();
+    QTRY_COMPARE(dbSyncSpy.count(), 1);
+    QVERIFY(dbSyncSpy.at(0).at(1).toString().contains("NAS share not connected"));
 }
 
 void TestGui::testOpenRemoteDatabase()
@@ -969,7 +981,7 @@ void TestGui::testPasswordEntryEntropy()
     QVERIFY(passwordEdit);
     QTest::mouseClick(passwordEdit, Qt::LeftButton);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QTest::keyClick(passwordEdit, Qt::Key_G, Qt::MetaModifier);
 #else
     QTest::keyClick(passwordEdit, Qt::Key_G, Qt::ControlModifier);
@@ -1030,7 +1042,7 @@ void TestGui::testDicewareEntryEntropy()
     QVERIFY(passwordEdit);
     QTest::mouseClick(passwordEdit, Qt::LeftButton);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QTest::keyClick(passwordEdit, Qt::Key_G, Qt::MetaModifier);
 #else
     QTest::keyClick(passwordEdit, Qt::Key_G, Qt::ControlModifier);

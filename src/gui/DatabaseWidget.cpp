@@ -1008,7 +1008,8 @@ void DatabaseWidget::openUrlForEntry(Entry* entry)
 
         // otherwise ask user
         if (!launch && cmdString.length() > 6) {
-            QString cmdTruncated = entry->resolveMultiplePlaceholders(entry->maskPasswordPlaceholders(entry->url()));
+            QString cmdTruncated =
+                entry->resolveMultiplePlaceholders(EntryPlaceholders::maskPasswordPlaceholders(entry->url()));
             cmdTruncated = cmdTruncated.mid(6);
             if (cmdTruncated.length() > 400) {
                 cmdTruncated = cmdTruncated.left(400) + " […]";
@@ -1024,11 +1025,7 @@ void DatabaseWidget::openUrlForEntry(Entry* entry)
             auto checkbox = new QCheckBox(tr("Remember my choice"), &msgbox);
             msgbox.setCheckBox(checkbox);
             bool remember = false;
-            QObject::connect(checkbox, &QCheckBox::stateChanged, [&](int state) {
-                if (static_cast<Qt::CheckState>(state) == Qt::CheckState::Checked) {
-                    remember = true;
-                }
-            });
+            QObject::connect(checkbox, &QCheckBox::toggled, [&](bool checked) { remember = checked; });
 
             int result = msgbox.exec();
             launch = (result == QMessageBox::Yes);
@@ -1183,6 +1180,10 @@ void DatabaseWidget::syncWithRemote(const RemoteParams* params)
                 result.success = false;
                 result.errorMessage = error;
             }
+        } else {
+            // Download failed: nothing to merge or upload
+            finishSync(params, result);
+            return;
         }
     }
 
@@ -1225,7 +1226,8 @@ void DatabaseWidget::finishSync(const RemoteParams* params, RemoteHandler::Remot
         showMessage(tr("Remote sync '%1' completed successfully!").arg(params->name), MessageWidget::Positive, false);
     } else {
         emit databaseSyncFailed(params->name, result.errorMessage);
-        showErrorMessage(tr("Remote sync '%1' failed: %2").arg(params->name, result.errorMessage));
+        showMessage(
+            tr("Remote sync '%1' failed:\n%2").arg(params->name, result.errorMessage), MessageWidget::Error, true, 0);
     }
 }
 
@@ -2083,6 +2085,7 @@ bool DatabaseWidget::lock()
                 QApplication::processEvents();
                 disconnect(connection);
                 if (reloadTriggered) {
+                    m_attemptingLock = false;
                     return false;
                 }
             }
@@ -2764,7 +2767,8 @@ void DatabaseWidget::processAutoOpen()
     }
 
     for (const auto* entry : autoopenGroup->entries()) {
-        if (entry->url().isEmpty() || (entry->password().isEmpty() && entry->username().isEmpty())) {
+        if (entry->isExpired() || entry->url().isEmpty()
+            || (entry->password().isEmpty() && entry->username().isEmpty())) {
             continue;
         }
 
